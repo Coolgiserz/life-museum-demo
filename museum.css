@@ -350,12 +350,12 @@ body:has(#atlas[open]) { overflow:hidden }
 /* Special exhibits share a compact launcher on both the tour ticket and main page. */
 #specialDock { display:flex; gap:7px; width:min(100%,420px); margin-top:16px }
 #specialDock button { flex:1; display:flex; align-items:center; gap:8px; justify-content:center; background:linear-gradient(145deg,#20463f88,#0d292677); border:1px solid #a0dfc050; border-radius:13px; padding:10px 2px; color:#ffefcf; font:600 14px/1.5 system-ui,sans-serif; cursor:pointer; white-space:nowrap; text-align:left }
-#specialDock button:nth-child(2) { background:linear-gradient(145deg,#164557a6,#0a2c3566); border-color:#98d4df50 }
-#specialDock button:nth-child(3) { background:linear-gradient(145deg,#68473e66,#43332c55); border-color:#e7b79656 }
+#specialDock [data-special="1"] { background:linear-gradient(145deg,#164557a6,#0a2c3566); border-color:#98d4df50 }
+#specialDock [data-special="2"] { background:linear-gradient(145deg,#68473e66,#43332c55); border-color:#e7b79656 }
 #specialDock em { display:block; font:400 11px/1.6 system-ui,sans-serif; color:#bedace; letter-spacing:.08em }
 #specialDock svg, #special h2 svg, .sp-seal svg { width:28px; height:28px; flex-shrink:0; fill:none; stroke:#9dedc8; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round }
-#specialDock button:nth-child(2) svg { stroke:#9fe6fa }
-#specialDock button:nth-child(3) svg { stroke:#ffc18f }
+#specialDock [data-special="1"] svg { stroke:#9fe6fa }
+#specialDock [data-special="2"] svg { stroke:#ffc18f }
 #specialDock button:hover, #specialDock button:focus-visible { border-color:#ffde93; box-shadow:0 0 20px #9cffe31c }
 #roomCoach { background:#29544638; color:#abeace; border-radius:10px; margin-top:8px; padding:7px 12px; font-size:13px; line-height:1.6 }
 #roomCoach div { color:#ffdb9b }
@@ -410,8 +410,8 @@ body:has(#special[open]) { overflow:hidden }
   #special *, #specialDock * { transition:none !important; animation:none !important }
 }
 #special .sp-levels[hidden] { display:none }
-#specialDock button:nth-child(4) { background:linear-gradient(145deg,#71344688,#3c243988); border-color:#fe8e9866 }
-#specialDock button:nth-child(4) svg { stroke:#ff9f9c }
+#specialDock [data-special="3"] { background:linear-gradient(145deg,#71344688,#3c243988); border-color:#fe8e9866 }
+#specialDock [data-special="3"] svg { stroke:#ff9f9c }
 #specialDock:has(button:nth-child(4)) button { flex-direction:column; text-align:center; gap:4px; padding:9px 0 }
 #specialDock:has(button:nth-child(4)) svg { height:23px; width:23px }
 #specialDock:has(button:nth-child(4)) em { font-size:11px }
@@ -517,4 +517,136 @@ body:has(#special[open]) { overflow:hidden }
   #special .sp-options>span { font-size:12px }
   #special .sp-options { margin-top:4px }
   #special .sp-model text { font-size:16px }
+}
+
+/* Three-dimensional cardiopulmonary ride. */
+#specialDock [data-special="4"] { background:linear-gradient(145deg,#27765d,#133a39); border-color:#86edb6 }
+#specialDock [data-special="4"] svg { stroke:#ffdf91 }
+#specialDock:has([data-special="4"]) { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); width:100%; max-width:490px }
+#specialDock:has([data-special="4"]) button { min-width:0; padding-inline:0 }
+#special.is-ride { width:min(980px,96vw); padding:clamp(14px,2.3vw,27px); max-height:97dvh }
+#special.is-ride .sp-levels { padding:12px 0 16px }
+.ride { display:grid; grid-template-columns:1.09fr 1fr; gap:22px; align-items:start }
+.ride-body,.ride-game { min-width:0 }
+.ride-body { padding:13px 14px; border-radius:20px; background:linear-gradient(140deg,#0a2b2e,#071c21); border:1px solid #99e7cb38 }
+.ride-volume { position:relative; background:repeating-radial-gradient(circle at center,transparent 0 36px,#70e9ce14 36px 37px),radial-gradient(ellipse,#29635e 0%,transparent 66%) }
+.ride-volume span { position:absolute; top:9px; color:#c6e7da; font-size:11px; pointer-events:none }
+.ride-volume span:nth-child(2) { left:3px }
+.ride-volume span:last-child { right:3px }
+#thorax { width:100%; display:block; margin:auto; height:auto; touch-action:none; cursor:grab }
+#thorax:active { cursor:grabbing }
+.ride-camera,.ride-layers,.ride-parts,.ride-gear,.ride-actions,.ride-vitals { display:flex; align-items:center; justify-content:space-between; gap:6px }
+.ride-camera { justify-content:center; margin-bottom:10px }
+#special .ride button { padding:8px 7px; flex:1; font-size:13px; line-height:1.45; white-space:nowrap }
+#special .ride-layers button,#special .ride-parts button { padding:7px 0 }
+#special .ride [aria-pressed=true] { color:#082820; background:#a0eccd; border-color:#a0eccd }
+#special .ride-camera button { padding:6px 2px; width:55px; flex:none; font-size:12px; color:#b6e5d7 }
+#special .ride-camera button:first-child,#special .ride-camera button:last-child { font:18px/1 system-ui }
+#special #rideInfo { font-size:13px; line-height:1.55; min-height:3.1em; margin:10px 0 0 }
+.ride-road { position:relative; border-radius:17px; overflow:hidden; border:1px solid #a6edd23b }
+#rideRoad { width:100%; height:auto; display:block }
+.ride-road span { position:absolute; top:8px; left:11px; color:#fafde9; font-size:12px; font-weight:600; text-shadow:0 1px 4px #001813 }
+.ride-road span+span { left:auto; right:11px; color:#ffdf8f }
+.ride-track { height:6px; background:#153d3c; position:relative }
+.ride-track:after { content:""; position:absolute; inset:0 auto 0 40%; width:3px; background:#ffe7ad }
+.ride-track i { display:block; height:100%; background:#f3bd69 }
+#rideReadings { margin:10px 0 12px }
+.ride-vitals { margin-bottom:9px; color:#c0e4d8; font-size:13px }
+.ride-vitals span { padding:6px 2px; flex:1; background:#ffffff08; border-radius:8px; text-align:center }
+.ride-vitals span:last-child { background:linear-gradient(90deg,#7cddac33 var(--left),#ffffff08 var(--left)) }
+.ride-vitals b { display:inline; color:#ffedcb; font-weight:600 }
+.ride-vitals .plenty { color:#97f6c0 }
+.ride-vitals .tired { color:#ff978c }
+.ride-line { display:flex; align-items:center; gap:10px; color:#ffb695; font-size:12px }
+.ride-line:last-child { color:#90f5ce }
+.ride-line div { flex:1;height:6px;border-radius:10px;background:#ffffff16;overflow:hidden }
+.ride-line i { display:block; height:100%; background:currentColor }
+#rideTask { background:#01171970; border-left:2px solid #ffde89; padding:9px 13px; border-radius:0 12px 12px 0; min-height:92px }
+#rideTask strong { color:#f8f1de; display:block; line-height:1.6; font-weight:500 }
+#rideTask small { color:#89f0c9 }
+.ride-gear,.ride-actions { margin-top:10px }
+#special .ride-actions .sp-main { flex:1.7 }
+#special .ride-actions [data-action=retry] { flex:0 1 58px }
+#special .ride-actions [data-action=rideHelp] { background:#ffe2a0; color:#14372a }
+#special .ride details { margin:10px 0 0; font-size:13px }
+.ride:is([data-phase=search],[data-phase=identified],[data-phase=done]) .ride-gear { display:none }
+@media (max-width:920px) {
+  #specialDock:has([data-special="4"]) { gap:4px }
+  #specialDock:has([data-special="4"]) button { font-size:12px }
+  .ride { gap:14px }
+  #special .ride button { font-size:12px; padding:7px 4px }
+}
+@media (max-width:680px) {
+  #special.is-ride { padding:10px }
+  #special.is-ride .sp-levels { padding:6px 0; gap:5px }
+  #special.is-ride .sp-levels button { flex:1; padding:5px 0; font-size:12px }
+  .ride { grid-template-columns:minmax(0,1fr); gap:7px }
+  .ride-body { padding:6px; border-radius:14px }
+  .ride-volume { margin:1px auto }
+  #thorax { width:min(100%,max(205px,34dvh)) }
+  .ride-camera { margin:0 0 5px }
+  #special .ride-camera button { padding:5px 0 }
+  #special .ride-parts button,#special .ride-layers button { padding:5px 0 }
+  .ride-parts { gap:3px }
+  #special #rideInfo { min-height:0; margin:5px 4px 0; line-height:1.45; font-size:12px }
+  .ride-road { border-radius:11px }
+  #rideRoad { height:clamp(76px,11dvh,112px); object-fit:cover; object-position:50% 65% }
+  .ride-road span { top:2px;font-size:11px }
+  .ride-track { height:4px }
+  #rideReadings { margin:4px 0 6px }
+  .ride-vitals { margin-bottom:3px; font-size:12px }
+  .ride-vitals span { padding:2px 0 }
+  .ride-line { font-size:11px; line-height:1.55 }
+  #rideTask { padding:5px 8px; min-height:52px }
+  #rideTask strong { display:inline; font-size:13px; margin-left:6px }
+  #rideTask small { font-size:12px }
+  .ride-gear,.ride-actions { margin-top:6px }
+  #special .ride-actions button,#special .ride-gear button { min-height:36px }
+  #special .ride details { margin-top:6px }
+  .ride:is([data-phase=search],[data-phase=identified]) .ride-road { display:none }
+}
+@media (max-width:365px) {
+  #specialDock:has([data-special="4"]) { gap:3px }
+  #specialDock:has([data-special="4"]) button { font-size:11px; letter-spacing:-.03em }
+  #specialDock:has([data-special="4"]) em { font-size:9px }
+}
+@media (prefers-reduced-motion:reduce) { .sp-stream { animation:none } }
+
+#rideReview { border:1px solid #a6edd245; border-radius:13px; padding:7px 12px; color:#aed9cf; background:#071e21 }
+.ride-review-head { display:flex; align-items:center; justify-content:space-between; gap:4px; font-size:12px }
+#rideReview svg { width:100%; display:block; background:repeating-linear-gradient(transparent 0 17px,#6bfbc218 17px 18px); margin-top:6px }
+#rideReview input { accent-color:#f0c77c; height:28px; width:100%; display:block; margin:0; cursor:ew-resize }
+@media (max-width:680px) and (max-height:780px) {
+  #special.is-ride { padding:8px }
+  #special.is-ride .sp-levels { padding:4px 0 }
+  #special.is-ride .sp-top h2 { font-size:18px }
+  #special.is-ride .sp-top button { padding:5px 10px }
+  .ride-body { position:relative; padding:4px }
+  #thorax { width:min(74%,max(175px,31dvh)) }
+  .ride-camera { position:absolute; top:40px; right:4px; flex-direction:column; gap:4px }
+  #special .ride-camera button { width:42px; padding:5px 1px }
+  .ride-volume span:last-child { display:none }
+  .ride-volume span:nth-child(2) { font-size:10px }
+  #rideRoad { height:clamp(60px,10dvh,76px) }
+  #special .ride-gear button,#special .ride-actions button { min-height:32px; padding:6px 3px }
+  #special .ride-parts button { font-size:11px }
+  #special #rideInfo { margin-top:3px }
+  .ride { gap:5px }
+  .ride-gear,.ride-actions { margin-top:4px }
+  #rideTask { min-height:0; padding:4px 6px }
+  #rideTask strong { line-height:1.4 }
+  #rideReview { padding:4px 6px }
+  #rideReview svg { height:37px }
+  .ride-review-head span { display:none }
+}
+@media (max-width:680px) and (max-height:680px) {
+  #special .ride[data-phase=ready] #rideInfo:not(.has-pick),
+  #special .ride[data-phase=riding] #rideInfo:not(.has-pick) { display:none }
+  .ride[data-phase=ready] .ride-vitals { display:none }
+}
+@media (min-width:681px) and (max-height:770px) {
+  #special.is-ride { padding:14px 20px }
+  #special.is-ride .sp-top small { display:none }
+  #special.is-ride .sp-levels { padding:8px 0 }
+  #thorax { width:min(100%,53dvh) }
 }
