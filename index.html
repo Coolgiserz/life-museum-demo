@@ -3,32 +3,37 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#061d1b">
+  <meta name="theme-color" content="#071c1b">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
-  <title>生命奥秘博物馆 · 夜游体验票</title>
+  <title>生命奥秘博物馆 · 夜跑接力 | 三馆试玩</title>
   <link rel="stylesheet" href="museum.css">
   <script defer src="tour.js"></script>
 </head>
 <body>
-  <header><b><i>生</i>生命奥秘博物馆</b><span>体验版 · 02 馆</span></header>
+  <header>
+    <b><i>生</i>生命奥秘博物馆</b>
+    <div class="stats"><span id="score"></span><span id="stars"></span></div>
+  </header>
   <main>
     <section class="invite">
-      <small>NIGHT AT THE MUSEUM　/　体验票</small>
-      <h1>一声哨响，<br>一次<span>呼吸。</span></h1>
-      <p>运动会的起跑线上，身体里发生了什么？<br>收集两枚生命印记，完成今晚的短途探索。</p>
+      <small>夜游体验票　 /　 NIGHT RUN</small>
+      <h1>跑起来，<br>身体里的<span>接力赛</span></h1>
+      <p>起跑灯亮了。谁发出指令，谁接住氧气，<br>谁把它送到腿部肌肉？选一座展厅，开始接力。</p>
       <nav aria-label="切换展厅">
-        <button data-room="0">01　神经反应 <span>○</span></button>
-        <button data-room="1">02　肺泡交换 <span>○</span></button>
+        <button><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M25 38c-3 7-14 4-14-3C2 33 2 23 7 20c-2-5 1-10 7-11 3-7 11-6 11 0 4-8 12-5 13 2 7 2 8 10 4 14 4 7-1 13-7 13-2 6-8 6-10 0V9M14 9q-1 6 5 8m-8 18q-2-9 7-9m20-15q0 5-5 6m9 8q-8-3-9 6M6 20q4-1 7 2"/></svg><strong>神经系统<em>反应灯 · 信号接力 · 抗干扰</em></strong><span></span></button>
+        <button><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4v14M11 31l13-13 13 13M20 13C13 3 1 31 5 39c2 3 13-1 15-5Zm8 0c7-10 19 18 15 26-2 3-13-1-15-5ZM16 26l1 6m15-6-1 6"/></svg><strong>呼吸系统<em>结构寻宝 · 空气路线 · 肺泡交换</em></strong><span></span></button>
+        <button><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 41C12 32 5 28 5 17a10 10 0 0 1 19-4 10 10 0 0 1 19 4c0 11-7 15-19 24ZM2 24h13l5-8 6 15 5-10 3 3h12"/></svg><strong>循环系统<em>去肺补氧 · 全身送氧 · 血管辨识</em></strong><span></span></button>
       </nav>
     </section>
     <section class="ticket" aria-label="互动展品">
-      <div class="meta"><small id="stamp"></small><span id="score" aria-live="polite"></span></div>
+      <div class="meta"><small id="stamp"></small><span id="energy"></span></div>
+      <div id="stages" role="group" aria-label="本馆关卡"></div>
       <div id="display"></div>
-      <h2 id="question" aria-live="polite"></h2>
+      <h2 id="question" tabindex="-1" aria-live="polite"></h2>
       <p role="status" id="note"></p>
       <div id="choices"></div>
     </section>
   </main>
-  <footer>生命奥秘博物馆　·　夜游试玩 <span>进度仅在本页保留</span></footer>
+  <footer><span id="storage">试玩进度仅保存在本机</span><button id="reset">清空试玩进度</button></footer>
 </body>
 </html>
