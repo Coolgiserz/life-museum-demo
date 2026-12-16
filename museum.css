@@ -121,6 +121,91 @@ footer { border-top: 1px solid var(--line); padding: 10px 0; font-size: 12px }
 }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important } }
 
+/* Multiple halls share one compact map. Keep each diagram and its choices together. */
+#guide { color: var(--mint); font-size: 14px; text-align: left; margin: 6px auto 12px; background: #9aeaca0b; border-radius: 12px }
+#guide summary { padding: 9px 14px; cursor: pointer }
+#guide p { margin: 0; padding: 0 14px 12px; line-height: 1.7 }
+.diagram { width: min(100%, 352px); position: relative; aspect-ratio: 320/180 }
+.diagram svg, .case-icon svg { width: 100%; display: block; fill: none; stroke: var(--mint); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round }
+.diagram .tissue { fill: #36786e; stroke: #abe5c7 }
+.diagram .bone { stroke: #ffeaca; stroke-width: 16 }
+.diagram .joint { fill: #b38a4e; stroke: #ffe3a7 }
+.diagram .fiber { fill: #bc665a; stroke: #ffc3a1 }
+.diagram .tube { stroke: #f1b579; stroke-width: 15 }
+.diagram .suggest { box-shadow: 0 0 0 7px #ffd78155, 0 0 24px #ffd781 }
+.case-icon { width: 84px; padding: 14px; margin-bottom: 10px; border-radius: 50%; border: 1px solid var(--line) }
+.case-icon svg { stroke: var(--gold); stroke-width: 1.5 }
+#display.case strong { font: 22px var(--serif); color: var(--mint) }
+nav.compact { max-width: 480px }
+nav.compact button { padding: 8px 14px }
+nav.compact button svg { width: 31px }
+nav.compact button[aria-pressed=true] svg { stroke: var(--gold) }
+nav.compact strong { font-size: 16px }
+nav.compact span { white-space: nowrap }
+@media (min-width: 821px) {
+  nav.compact:has(:nth-child(6)) { grid-template-columns: repeat(2,minmax(0,1fr)) }
+  nav.compact:has(:nth-child(6)) em { display: none }
+  nav.compact:has(:nth-child(6)) button { gap: 5px; padding: 11px 7px }
+  nav.compact:has(:nth-child(6)) strong { font-size: 14px; letter-spacing: 0 }
+  nav.compact:has(:nth-child(6)) svg { width: 24px }
+  .invite:has(.compact) h1 { font-size: clamp(32px,4vw,54px) }
+}
+@media (max-width: 820px) {
+  nav.compact { max-width: none; display: flex; overflow-x: auto; padding: 3px 2px 7px; scroll-snap-type: x proximity }
+  nav.compact button { flex: 0 0 29%; min-width: 99px; padding: 6px 4px; scroll-snap-align: start }
+  nav.compact button svg { width: 21px }
+  nav.compact button strong { font-size: 13px; white-space: nowrap }
+  nav.compact button span { font-size: 11px }
+  .diagram { width: min(100%, 300px) }
+  #guide { font-size: 13px }
+  #choices:has(:nth-child(6)) { grid-template-columns: repeat(2, minmax(0,1fr)) }
+}
+@media (max-width: 365px) {
+  nav.compact button { min-width: 83px }
+}
+nav strong i { font-style:normal }
+.invite #specialDock, .invite #atlasDock { max-width:480px; width:100%; margin-top:10px }
+@media (min-width:821px) {
+  main:has(nav.compact) { padding:20px 0 }
+  .invite:has(.compact) h1 { margin:8px 0; font-size:clamp(36px,3.7vw,54px) }
+  nav.compact { margin-top:16px; gap:6px }
+  nav.compact button { padding:5px 14px }
+  nav.compact em { line-height:1.55 }
+  .invite:has(.compact) p { line-height:1.6 }
+  .invite #atlasDock > button { min-height:55px; padding-block:3px }
+  .invite #atlasDock .atlas-body { height:46px }
+  @media (max-height:800px) {
+    header { padding:11px 0 }
+    .invite:has(.compact) h1 { font-size:36px; line-height:1.2 }
+    .invite:has(.compact) p { font-size:13px }
+    main:has(nav.compact) { padding:12px 0 }
+    nav.compact { margin-top:8px }
+    .ticket { padding:21px }
+    nav.compact strong { font-size:15px }
+    nav.compact button { padding:4px 10px }
+  }
+}
+@media (max-width:820px) {
+  nav.compact { display:grid; grid-auto-flow:column; grid-auto-columns:minmax(0,1fr); grid-template-columns:none; gap:5px; overflow:visible; padding:0 }
+  nav.compact button { min-width:0; display:flex; flex-direction:column; align-items:center; gap:0; padding:6px 0; border-radius:11px }
+  nav.compact button svg { width:21px; display:block; margin-bottom:3px }
+  nav.compact button strong { font-size:13px }
+  nav.compact button i { display:none }
+  nav.compact:has(:nth-child(6)) { grid-auto-flow:row; grid-template-columns:repeat(3,minmax(0,1fr)) }
+  nav.compact:has(:nth-child(6)) button { display:grid; grid-template-columns:1fr auto; padding:7px 5px }
+  nav.compact:has(:nth-child(6)) svg { display:none }
+  nav.compact:has(:nth-child(6)) span { margin-left:5px }
+  .invite:has(.compact) h1 { font-size:clamp(19px,6.1vw,28px) }
+  .invite #specialDock, .invite #atlasDock { max-width:none }
+  #display.signals { min-height:151px }
+  #note { min-height:38px }
+  .ticket { padding:14px }
+}
+@media (max-width:365px) {
+  nav.compact button span { font-size:10px }
+  #choices button { overflow-wrap:anywhere }
+}
+
 /* Night tour: scope shared styling to the dock, dialog and illustrated model. */
 #atlasDock { margin-top: 16px; width: min(100%, 420px) }
 #atlasDock > button { width: 100%; display: flex; align-items: center; gap: 12px; padding: 6px 15px; min-height: 68px; border: 1px solid #8bddbc66; border-radius: 13px; text-align: left; color: #e9f7df; background: radial-gradient(ellipse at left,#27665a66,transparent 90%),#0b2825; font: 600 14px/1.55 system-ui, sans-serif; cursor: pointer }
@@ -251,3 +336,157 @@ body:has(#atlas[open]) { overflow:hidden }
 #raceLane.loaded .atlas-stride,#raceLane.loaded .atlas-arm { animation-duration:.52s }
 @media(max-width:620px) { #raceLane .atlas-runner { height:70px } }
 @media(prefers-reduced-motion:reduce) { #raceLane .atlas-runner { transition:none } }
+
+/* Special exhibits share a compact launcher on both the tour ticket and main page. */
+#specialDock { display:flex; gap:7px; width:min(100%,420px); margin-top:16px }
+#specialDock button { flex:1; display:flex; align-items:center; gap:8px; justify-content:center; background:linear-gradient(145deg,#20463f88,#0d292677); border:1px solid #a0dfc050; border-radius:13px; padding:10px 2px; color:#ffefcf; font:600 14px/1.5 system-ui,sans-serif; cursor:pointer; white-space:nowrap; text-align:left }
+#specialDock button:nth-child(2) { background:linear-gradient(145deg,#164557a6,#0a2c3566); border-color:#98d4df50 }
+#specialDock button:nth-child(3) { background:linear-gradient(145deg,#68473e66,#43332c55); border-color:#e7b79656 }
+#specialDock em { display:block; font:400 11px/1.6 system-ui,sans-serif; color:#bedace; letter-spacing:.08em }
+#specialDock svg, #special h2 svg, .sp-seal svg { width:28px; height:28px; flex-shrink:0; fill:none; stroke:#9dedc8; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round }
+#specialDock button:nth-child(2) svg { stroke:#9fe6fa }
+#specialDock button:nth-child(3) svg { stroke:#ffc18f }
+#specialDock button:hover, #specialDock button:focus-visible { border-color:#ffde93; box-shadow:0 0 20px #9cffe31c }
+#roomCoach { background:#29544638; color:#abeace; border-radius:10px; margin-top:8px; padding:7px 12px; font-size:13px; line-height:1.6 }
+#roomCoach div { color:#ffdb9b }
+#roomCoach summary, #special summary { cursor:pointer }
+#roomCoach p { margin:6px 0 }
+body:has(#special[open]) { overflow:hidden }
+#special { position:fixed; inset:0; width:min(838px,94vw); max-width:none; max-height:92vh; max-height:92dvh; overflow:auto; overscroll-behavior:contain; padding:clamp(16px,3vw,32px); margin:auto; border:1px solid #dabe8373; border-radius:24px; color:#ffedc9; background:radial-gradient(ellipse at 12% 5%,#23574b,transparent 62%),linear-gradient(140deg,#10342f,#071c1c); font:14px/1.65 system-ui,sans-serif; text-align:left; box-shadow:0 20px 100px #0008; font-variant-numeric:tabular-nums }
+#special::backdrop { background:#021311e0; backdrop-filter:blur(10px) }
+#special small, #special .sp-caption { font:500 12px/1.65 system-ui,sans-serif; color:#eac684; letter-spacing:.08em }
+#special .sp-caption { margin-top:18px; color:#aaccc1; letter-spacing:0 }
+#special h2, #special h3 { font:600 clamp(22px,2.4vw,30px)/1.32 var(--serif); margin:6px 0 10px; color:#ffedc9; outline:none; letter-spacing:.01em }
+#special h2 { display:flex; align-items:center; gap:10px; margin-bottom:0 }
+#special p { color:#bedbd0; font:400 14px/1.75 system-ui,sans-serif; margin:10px 0 }
+#special strong { color:#ffdf9e }
+#special button { background:#ffffff06; padding:9px 14px; border-radius:11px; border:1px solid #b4e5ce4a; color:#ffebc6; font:600 14px/1.45 system-ui,sans-serif; cursor:pointer; touch-action:manipulation }
+#special button.sp-main { background:linear-gradient(135deg,#ffe0a5,#ebba71); color:#102c27 }
+#special button:disabled { opacity:.6; cursor:default }
+#special button[aria-pressed=true], #special button:hover:enabled { border-color:#efc07c; box-shadow:inset 0 0 18px #efc07c17 }
+#special :focus-visible, #specialDock :focus-visible, #roomCoach :focus-visible { outline:2px solid #91f4d2; outline-offset:3px }
+#special .sp-top,.sp-hud,.sp-actions,.sp-levels,.sp-read { display:flex; align-items:center; justify-content:space-between; gap:8px }
+#special .sp-levels { padding:17px 0; flex-wrap:wrap; justify-content:start }
+#special .sp-levels button { padding:6px 12px; font-size:13px; color:#c8dfd7; border-radius:20px; min-width:45px }
+#special .sp-levels button[aria-pressed=true] { background:#efc07c; color:#16352d }
+.sp-grid { display:grid; grid-template-columns:minmax(0,1.04fr) minmax(0,1fr); gap:clamp(16px,3vw,32px); align-items:start }
+.sp-rail { background:radial-gradient(ellipse at 50% 45%,#245549,#071e1c 80%); border:1px solid #a6efd036; border-radius:18px; padding:16px; min-width:0 }
+.sp-hud { font-size:12px; color:#8fdfbe }
+.sp-hud span:last-child { color:#edbc8a }
+#special .sp-actions { justify-content:start; margin:16px 0 0; flex-wrap:wrap }
+.sp-board { display:grid; grid-template-columns:repeat(4,1fr); aspect-ratio:4/3; gap:3px; margin:12px 0 }
+.sp-board span { display:grid; place-content:center; color:#cdfdd433; font-size:20px }
+#special .sp-board button { display:block; border-radius:10px; padding:0; min-width:0; line-height:0; background:#12332f }
+.sp-board svg { width:100%; height:100%; position:relative; transition:transform .25s; overflow:visible }
+.sp-board path { fill:none; stroke:#628477; stroke-width:11 }
+.sp-board path + path { stroke:#28473f; stroke-width:6 }
+#special .sp-board .lit { opacity:1; background:#164539; border-color:#85dfba44 }
+#special .sp-board .waiting { border-color:#ffd27e; box-shadow:0 0 13px #fbd58c66 }
+.sp-board .lit path { stroke:#6aebbc; filter:drop-shadow(0 0 5px #68ffcdad) }
+.sp-board .lit path + path { stroke:#fff7be; stroke-width:5; stroke-dasharray:5 22; animation:spFlow 1.8s linear infinite; stroke-linecap:round }
+@keyframes spFlow { to { stroke-dashoffset:-81 } }
+.sp-chain { display:flex; flex-wrap:wrap; gap:6px; margin:16px 0 }
+.sp-chain span { padding:4px 8px; border-radius:6px; color:#aacabe; background:#ffffff0a; font-size:13px }
+.sp-chain span.lit { color:#062d20; background:#a0eac4 }
+#spReason, .sp-explain { color:#bbe7d5; padding:9px 12px; border-left:2px solid #eac684; background:#071d184d }
+#spReason p:empty { margin:0 }
+#spReason .sp-actions button { padding:8px 11px }
+#spLungs { width:100%; display:block; height:auto; max-height:228px }
+#spBreathing { transform-origin:160px 14px; animation:spBreathe 3s ease-in-out infinite alternate }
+@keyframes spBreathe { 0%,100% { transform:scale(.98,var(--depth)) } 44% { transform:scale(1) } }
+.sp-tissue { fill:url(#spPink); stroke:#ffbf99; stroke-width:1.5 }
+.sp-lobe, .sp-branch, .sp-twigs { fill:none; stroke:#ffd8a1; stroke-linecap:round; stroke-width:4 }
+.sp-lobe { stroke:#ffb08966; stroke-width:1.7 }
+.sp-twigs { stroke-width:1.8 }
+.sp-sacs { fill:#acffe0; filter:drop-shadow(0 0 4px #6cffc7) }
+#spMeter { display:flex; justify-content:space-around; font-size:12px; text-align:center; color:#bcddcc }
+#spMeter strong { display:block; font:500 clamp(20px,3vw,28px)/1.3 Georgia,serif }
+#spMeter div:first-child strong { color:#8aefc7 }
+.sp-bars { display:flex; height:9px; border-radius:8px; overflow:hidden; background:#efab7a; margin:10px 0 }
+.sp-bars span:first-child { background:#71eab8; transition:width .2s }
+#special #spCompare { font-size:13px; margin:8px 0 0 }
+.sp-slider { display:block; margin-top:16px; color:#fff1d1 }
+.sp-slider output { float:right; font-weight:600; color:#8cebc8 }
+.sp-slider input { display:block; width:100%; margin:0; height:34px; cursor:pointer; accent-color:#9ae8c7 }
+#special details { margin-top:14px; color:#91dfc6 }
+.sp-audit { margin-top:18px }
+#special .sp-read { display:flex; width:100%; padding:12px; font-size:14px; font-weight:400; margin:7px 0; border:1px solid #a9d6c433; border-radius:9px; text-align:left; color:#c4e2d7 }
+#special .sp-rail .sp-read { border:0; border-radius:0; padding-inline:0; border-bottom:1px dashed #a9d6c444 }
+.sp-read strong { font-size:16px; white-space:nowrap }
+.sp-read i { font-size:12px; font-weight:400; font-style:normal }
+.sp-correct { margin-top:14px }
+#special .sp-correct .sp-actions { margin-top:6px }
+#special #spValue { min-width:90px; flex:1; background:#062421; color:white; border-radius:10px; font-size:16px; padding:10px; border:1px solid #94eacd66 }
+#special #spValue::placeholder { color:#a6bcb3 }
+.sp-prize { max-width:540px; padding:12px 0 24px; margin:auto; text-align:center }
+.sp-seal { width:108px; height:108px; display:grid; place-items:center; margin:12px auto 26px; border-radius:50%; border:1px solid #ffe1a1; box-shadow:0 0 0 9px #ffd5790c,0 0 34px #f4ce7352,inset 0 0 32px #f4ce734f }
+.sp-seal svg { width:54px; height:54px; stroke:#ffd381 }
+#special .sp-prize .sp-actions { justify-content:center }
+@media (max-width:680px) {
+  .sp-grid { grid-template-columns:minmax(0,1fr); gap:10px }
+  #special { width:96vw; padding:14px; border-radius:16px }
+  #special .sp-levels { padding:12px 0; gap:5px }
+  #special .sp-levels button { padding:7px; min-width:36px }
+  #special .sp-read { padding:8px 5px; margin:5px 0; font-size:13px }
+  .sp-rail { padding:12px }
+  #special .sp-rail .sp-read { padding:6px 0 }
+  #special #spLungs { max-height:140px }
+  .sp-board { max-width:310px; margin:8px auto }
+  #special p { margin:7px 0; font-size:13px }
+  #special .sp-actions { margin-top:9px }
+  .sp-chain { margin:9px 0 }
+  .sp-slider { margin-top:9px }
+  #specialDock { gap:5px; margin-top:10px }
+  #specialDock svg { width:22px; height:22px }
+  #specialDock button { font-size:13px; gap:5px; padding:6px 2px }
+  #specialDock em { font-size:10px }
+}
+@media (max-width:365px) {
+  #specialDock svg { width:17px; height:17px }
+  #specialDock button { font-size:12px; gap:3px }
+}
+@media (prefers-reduced-motion:reduce) {
+  #special *, #specialDock * { transition:none !important; animation:none !important }
+}
+#special .sp-levels[hidden] { display:none }
+#specialDock button:nth-child(4) { background:linear-gradient(145deg,#71344688,#3c243988); border-color:#fe8e9866 }
+#specialDock button:nth-child(4) svg { stroke:#ff9f9c }
+#specialDock:has(button:nth-child(4)) button { flex-direction:column; text-align:center; gap:4px; padding:9px 0 }
+#specialDock:has(button:nth-child(4)) svg { height:23px; width:23px }
+#specialDock:has(button:nth-child(4)) em { font-size:11px }
+.hero-copy #specialDock { margin:0 0 10px }
+.hero-copy .hero-actions { margin-bottom:20px }
+.drift { max-width:630px; margin:18px auto auto }
+.drift canvas { width:100%; display:block; margin:10px 0; border-radius:16px; border:1px solid #ff9a8355 }
+.drift-steps { display:flex; gap:6px; margin:14px 0 }
+.drift-steps i { background:#335c52; height:4px; border-radius:4px; flex:1 }
+.drift-steps .rust { background:#fc997c }
+.drift-steps .lime { background:#83edc9 }
+.drift-steps .focus { background:#ffda92 }
+#driftPrompt { font:600 clamp(17px,2vw,22px)/1.45 var(--serif); color:#ffefcd; text-align:center }
+#driftHint { font-size:13px; color:#bbd4cb; margin-top:12px; line-height:1.75 }
+#special #driftPad { justify-content:center }
+#special #driftPad button { flex:1; min-width:122px; min-height:48px }
+#special #driftPad [data-action=hold] { min-width:58px; flex-grow:0 }
+#special #driftPad [aria-pressed=true] { background:#c4ffe4; color:#072421 }
+@media (max-width:680px) {
+  #specialDock:has(button:nth-child(4)) button { padding:6px 0; font-size:13px; gap:1px }
+  #specialDock:has(button:nth-child(4)) svg { width:20px; height:20px }
+  #specialDock:has(button:nth-child(4)) em { font-size:10px; letter-spacing:0 }
+  .hero-copy .hero-actions { gap:7px }
+  .hero-copy .hero-actions .btn { font-size:12px; padding:10px 12px; gap:6px }
+  #special .sp-top h2 { margin:2px 0 0; font-size:21px }
+  #special #spLungs { max-height:103px }
+  #special #spCompare { margin-top:5px; font-size:12px }
+  .sp-slider input { height:30px }
+  .sp-explain { padding:5px 10px; font-size:13px }
+  #special #driftPad button { padding-inline:5px; min-width:106px }
+  #special .sp-levels { padding:8px 0 }
+}
+@media print { #special, #specialDock { display:none } }
+
+#choices button.rejected:disabled { background:#9b454522; text-decoration:line-through; color:#efb9a6 }
+#special #driftPad [data-action=duo] { white-space:nowrap }
+#atlas .race-preview { margin-top:18px; padding:10px 14px; border-radius:12px; background:#81dfc20e; color:#b7f2d6 }
+#atlas .race-preview summary { cursor:pointer }
+#atlas .race-preview .atlas-row { margin-top:12px }
