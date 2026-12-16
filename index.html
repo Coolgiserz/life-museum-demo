@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#061d1b">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>生命奥秘博物馆 · 夜游体验票</title>
+  <link rel="stylesheet" href="museum.css">
+  <script defer src="tour.js"></script>
+</head>
+<body>
+  <header><b><i>生</i>生命奥秘博物馆</b><span>体验版 · 02 馆</span></header>
+  <main>
+    <section class="invite">
+      <small>NIGHT AT THE MUSEUM　/　体验票</small>
+      <h1>一声哨响，<br>一次<span>呼吸。</span></h1>
+      <p>运动会的起跑线上，身体里发生了什么？<br>收集两枚生命印记，完成今晚的短途探索。</p>
+      <nav aria-label="切换展厅">
+        <button data-room="0">01　神经反应 <span>○</span></button>
+        <button data-room="1">02　肺泡交换 <span>○</span></button>
+      </nav>
+    </section>
+    <section class="ticket" aria-label="互动展品">
+      <div class="meta"><small id="stamp"></small><span id="score"></span></div>
+      <div id="display"></div>
+      <h2 id="question"></h2>
+      <p role="status" id="note"></p>
+      <div id="choices"></div>
+    </section>
+  </main>
+  <footer>生命奥秘博物馆　·　夜游试玩 <span>进度仅在本页保留</span></footer>
+</body>
+</html>
