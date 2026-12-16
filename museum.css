@@ -2,7 +2,7 @@
 :root { color-scheme: dark; --gold: #efc880; --mint: #99ebce; --line: #c2efd724; --muted: #adcbc0; --serif: Georgia, 'Songti SC', 'STSong', serif }
 body { margin: auto; padding: 0 5vw; max-width: 1370px; min-height: 100vh; color: #fff5dc; background: radial-gradient(ellipse at 75% 40%, #144c43, transparent 58%), radial-gradient(circle at 6% 20%, #113532, transparent 42%), #051716; font: 15px/1.65 system-ui, sans-serif }
 body::before { content: ''; position: fixed; inset: 0; z-index: -1; background: radial-gradient(circle at 18px 25px, #d8ca9266 .7px, transparent 1px) 0 0 / 151px 107px, radial-gradient(circle at 29px 42px,#c1f7ed30 .9px,transparent 1px) 0 0 / 71px 95px }
-header, footer, .meta, b, .stats, nav button, .chain, .steps, .membrane { display: flex; justify-content: space-between; align-items: center; gap: 12px }
+header, footer, .meta, b, .stats, nav button, .chain, .steps { display: flex; justify-content: space-between; align-items: center; gap: 12px }
 header { padding: 20px 0; border-bottom: 1px solid var(--line); font: 18px var(--serif); letter-spacing: .06em }
 .stats, footer, .meta { color: var(--muted); font: 13px/1.7 system-ui, sans-serif }
 .stats { gap: 20px; font-variant-numeric: tabular-nums }
@@ -30,6 +30,7 @@ nav button:last-child svg { stroke: #f3a797 }
 #stages, #choices { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 8px; margin-top: 15px }
 #stages button { padding: 7px 1px; font-size: 14px }
 #stages span { display: block; font-size: 11px; font-weight: 400; letter-spacing: .08em }
+#visitModel { padding:5px 11px; margin-top:9px; color:var(--mint); font-size:13px }
 #display { display: grid; min-height: 224px; place-items: center; align-content: center; position: relative; margin-top: 14px; background: radial-gradient(ellipse at 50% 45%, #75d9a813, transparent 66%) }
 #display.signals { background: repeating-radial-gradient(circle, transparent 0 32px, #91d6b420 32.5px 33px, transparent 33.5px 34px); mask-image: radial-gradient(ellipse,black 52%,transparent 74%) }
 .signals::before, .signals::after { content: ''; position: absolute; border-radius: 50%; width: 190px; height: 190px; border: 1px dashed #f8d99d66; pointer-events: none; animation: spin 50s linear infinite }
@@ -63,11 +64,22 @@ nav button:last-child svg { stroke: #f3a797 }
 .point0 { left: 50%; top: 13% }
 .point1 { left: 34%; top: 48% }
 .point2 { left: 87.5%; top: 77% }
-.membrane { gap: 18px; color: var(--gold); font-size: 24px }
-.membrane div { border-radius: 50%; padding: 20px; width: 118px; aspect-ratio: 1; border: 1px solid; font-size: 15px; color: var(--mint); background: #78c59e12 }
-.membrane div:last-child { color: #ffaf9e; background: #d9786f13 }
-.membrane strong { font: 32px/1.6 var(--serif); display: block }
-.circuit svg { width: min(100%,355px); text-anchor: middle }
+#display.gas .sp-model { max-height:200px }
+#display.gas .sp-model text { font-size:25px }
+#display.sequence .sp-model { max-height:155px }
+#display.sequence:has(svg) .chain { padding:3px 0; gap:4px }
+#display.sequence:has(svg) .chain span { padding:3px 0; font-size:14px }
+#display.recap { grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:10px }
+.recap-figure { width:100%; padding:7px 0; color:var(--mint); font-size:12px }
+.recap-figure svg { max-height:167px }
+.recap .award { font-size:clamp(24px,6vw,44px) }
+.recap .award small { font-size:clamp(12px,2vw,15px) }
+.blood-tour { display:grid; grid-template-columns: minmax(0,1.4fr) minmax(0,1fr); align-items:center; width:min(100%,470px); gap:8px }
+.blood-tour strong,.blood-tour span { display:block }
+.blood-tour strong { font:600 clamp(17px,2vw,23px)/1.5 var(--serif); margin:5px 0 }
+.blood-tour p { font-size:12px; color:var(--gold) }
+.blood-tour span { font-size:14px; color:var(--mint) }
+#display .sp-model text { font-size:19px }
 .vessel { background: linear-gradient(#8e403b66,#f8bb9133,#8e403b66); border-block: 1px solid #e8ac80; width: 100%; padding: 16px; color: #ffe2b9 }
 .vessel strong { display: block; font: bold 29px/1.8 var(--serif) }
 .award { color: var(--gold); font: 52px/1.4 var(--serif); text-shadow: 0 0 32px #e1b16760 }
@@ -104,8 +116,6 @@ footer { border-top: 1px solid var(--line); padding: 10px 0; font-size: 12px }
   .signals::before { width: 146px; height: 146px }
   .signals::after { width: 152px; height: 152px }
   #choices { gap: 6px; margin-top: 10px }
-  .membrane { gap: 8px }
-  .membrane div { width: 100px; padding: 12px }
   .chain span { font-size: 16px }
   #note { margin: 8px 0; font-size: 13px; min-height: 48px }
   .circuit svg { width: min(100%,264px) }
@@ -352,7 +362,7 @@ body:has(#atlas[open]) { overflow:hidden }
 #roomCoach summary, #special summary { cursor:pointer }
 #roomCoach p { margin:6px 0 }
 body:has(#special[open]) { overflow:hidden }
-#special { position:fixed; inset:0; width:min(838px,94vw); max-width:none; max-height:92vh; max-height:92dvh; overflow:auto; overscroll-behavior:contain; padding:clamp(16px,3vw,32px); margin:auto; border:1px solid #dabe8373; border-radius:24px; color:#ffedc9; background:radial-gradient(ellipse at 12% 5%,#23574b,transparent 62%),linear-gradient(140deg,#10342f,#071c1c); font:14px/1.65 system-ui,sans-serif; text-align:left; box-shadow:0 20px 100px #0008; font-variant-numeric:tabular-nums }
+#special { position:fixed; inset:0; width:min(924px,94vw); max-width:none; max-height:92vh; max-height:92dvh; overflow:auto; overscroll-behavior:contain; padding:clamp(16px,3vw,32px); margin:auto; border:1px solid #dabe8373; border-radius:24px; color:#ffedc9; background:radial-gradient(ellipse at 12% 5%,#23574b,transparent 62%),linear-gradient(140deg,#10342f,#071c1c); font:14px/1.65 system-ui,sans-serif; text-align:left; box-shadow:0 20px 100px #0008; font-variant-numeric:tabular-nums }
 #special::backdrop { background:#021311e0; backdrop-filter:blur(10px) }
 #special small, #special .sp-caption { font:500 12px/1.65 system-ui,sans-serif; color:#eac684; letter-spacing:.08em }
 #special .sp-caption { margin-top:18px; color:#aaccc1; letter-spacing:0 }
@@ -365,7 +375,7 @@ body:has(#special[open]) { overflow:hidden }
 #special button:disabled { opacity:.6; cursor:default }
 #special button[aria-pressed=true], #special button:hover:enabled { border-color:#efc07c; box-shadow:inset 0 0 18px #efc07c17 }
 #special :focus-visible, #specialDock :focus-visible, #roomCoach :focus-visible { outline:2px solid #91f4d2; outline-offset:3px }
-#special .sp-top,.sp-hud,.sp-actions,.sp-levels,.sp-read { display:flex; align-items:center; justify-content:space-between; gap:8px }
+#special .sp-top,.sp-hud,.sp-actions,.sp-levels { display:flex; align-items:center; justify-content:space-between; gap:8px }
 #special .sp-levels { padding:17px 0; flex-wrap:wrap; justify-content:start }
 #special .sp-levels button { padding:6px 12px; font-size:13px; color:#c8dfd7; border-radius:20px; min-width:45px }
 #special .sp-levels button[aria-pressed=true] { background:#efc07c; color:#16352d }
@@ -374,50 +384,7 @@ body:has(#special[open]) { overflow:hidden }
 .sp-hud { font-size:12px; color:#8fdfbe }
 .sp-hud span:last-child { color:#edbc8a }
 #special .sp-actions { justify-content:start; margin:16px 0 0; flex-wrap:wrap }
-.sp-board { display:grid; grid-template-columns:repeat(4,1fr); aspect-ratio:4/3; gap:3px; margin:12px 0 }
-.sp-board span { display:grid; place-content:center; color:#cdfdd433; font-size:20px }
-#special .sp-board button { display:block; border-radius:10px; padding:0; min-width:0; line-height:0; background:#12332f }
-.sp-board svg { width:100%; height:100%; position:relative; transition:transform .25s; overflow:visible }
-.sp-board path { fill:none; stroke:#628477; stroke-width:11 }
-.sp-board path + path { stroke:#28473f; stroke-width:6 }
-#special .sp-board .lit { opacity:1; background:#164539; border-color:#85dfba44 }
-#special .sp-board .waiting { border-color:#ffd27e; box-shadow:0 0 13px #fbd58c66 }
-.sp-board .lit path { stroke:#6aebbc; filter:drop-shadow(0 0 5px #68ffcdad) }
-.sp-board .lit path + path { stroke:#fff7be; stroke-width:5; stroke-dasharray:5 22; animation:spFlow 1.8s linear infinite; stroke-linecap:round }
-@keyframes spFlow { to { stroke-dashoffset:-81 } }
-.sp-chain { display:flex; flex-wrap:wrap; gap:6px; margin:16px 0 }
-.sp-chain span { padding:4px 8px; border-radius:6px; color:#aacabe; background:#ffffff0a; font-size:13px }
-.sp-chain span.lit { color:#062d20; background:#a0eac4 }
-#spReason, .sp-explain { color:#bbe7d5; padding:9px 12px; border-left:2px solid #eac684; background:#071d184d }
-#spReason p:empty { margin:0 }
-#spReason .sp-actions button { padding:8px 11px }
-#spLungs { width:100%; display:block; height:auto; max-height:228px }
-#spBreathing { transform-origin:160px 14px; animation:spBreathe 3s ease-in-out infinite alternate }
-@keyframes spBreathe { 0%,100% { transform:scale(.98,var(--depth)) } 44% { transform:scale(1) } }
-.sp-tissue { fill:url(#spPink); stroke:#ffbf99; stroke-width:1.5 }
-.sp-lobe, .sp-branch, .sp-twigs { fill:none; stroke:#ffd8a1; stroke-linecap:round; stroke-width:4 }
-.sp-lobe { stroke:#ffb08966; stroke-width:1.7 }
-.sp-twigs { stroke-width:1.8 }
-.sp-sacs { fill:#acffe0; filter:drop-shadow(0 0 4px #6cffc7) }
-#spMeter { display:flex; justify-content:space-around; font-size:12px; text-align:center; color:#bcddcc }
-#spMeter strong { display:block; font:500 clamp(20px,3vw,28px)/1.3 Georgia,serif }
-#spMeter div:first-child strong { color:#8aefc7 }
-.sp-bars { display:flex; height:9px; border-radius:8px; overflow:hidden; background:#efab7a; margin:10px 0 }
-.sp-bars span:first-child { background:#71eab8; transition:width .2s }
-#special #spCompare { font-size:13px; margin:8px 0 0 }
-.sp-slider { display:block; margin-top:16px; color:#fff1d1 }
-.sp-slider output { float:right; font-weight:600; color:#8cebc8 }
-.sp-slider input { display:block; width:100%; margin:0; height:34px; cursor:pointer; accent-color:#9ae8c7 }
 #special details { margin-top:14px; color:#91dfc6 }
-.sp-audit { margin-top:18px }
-#special .sp-read { display:flex; width:100%; padding:12px; font-size:14px; font-weight:400; margin:7px 0; border:1px solid #a9d6c433; border-radius:9px; text-align:left; color:#c4e2d7 }
-#special .sp-rail .sp-read { border:0; border-radius:0; padding-inline:0; border-bottom:1px dashed #a9d6c444 }
-.sp-read strong { font-size:16px; white-space:nowrap }
-.sp-read i { font-size:12px; font-weight:400; font-style:normal }
-.sp-correct { margin-top:14px }
-#special .sp-correct .sp-actions { margin-top:6px }
-#special #spValue { min-width:90px; flex:1; background:#062421; color:white; border-radius:10px; font-size:16px; padding:10px; border:1px solid #94eacd66 }
-#special #spValue::placeholder { color:#a6bcb3 }
 .sp-prize { max-width:540px; padding:12px 0 24px; margin:auto; text-align:center }
 .sp-seal { width:108px; height:108px; display:grid; place-items:center; margin:12px auto 26px; border-radius:50%; border:1px solid #ffe1a1; box-shadow:0 0 0 9px #ffd5790c,0 0 34px #f4ce7352,inset 0 0 32px #f4ce734f }
 .sp-seal svg { width:54px; height:54px; stroke:#ffd381 }
@@ -427,15 +394,9 @@ body:has(#special[open]) { overflow:hidden }
   #special { width:96vw; padding:14px; border-radius:16px }
   #special .sp-levels { padding:12px 0; gap:5px }
   #special .sp-levels button { padding:7px; min-width:36px }
-  #special .sp-read { padding:8px 5px; margin:5px 0; font-size:13px }
   .sp-rail { padding:12px }
-  #special .sp-rail .sp-read { padding:6px 0 }
-  #special #spLungs { max-height:140px }
-  .sp-board { max-width:310px; margin:8px auto }
   #special p { margin:7px 0; font-size:13px }
   #special .sp-actions { margin-top:9px }
-  .sp-chain { margin:9px 0 }
-  .sp-slider { margin-top:9px }
   #specialDock { gap:5px; margin-top:10px }
   #specialDock svg { width:22px; height:22px }
   #specialDock button { font-size:13px; gap:5px; padding:6px 2px }
@@ -476,10 +437,6 @@ body:has(#special[open]) { overflow:hidden }
   .hero-copy .hero-actions { gap:7px }
   .hero-copy .hero-actions .btn { font-size:12px; padding:10px 12px; gap:6px }
   #special .sp-top h2 { margin:2px 0 0; font-size:21px }
-  #special #spLungs { max-height:103px }
-  #special #spCompare { margin-top:5px; font-size:12px }
-  .sp-slider input { height:30px }
-  .sp-explain { padding:5px 10px; font-size:13px }
   #special #driftPad button { padding-inline:5px; min-width:106px }
   #special .sp-levels { padding:8px 0 }
 }
@@ -490,3 +447,74 @@ body:has(#special[open]) { overflow:hidden }
 #atlas .race-preview { margin-top:18px; padding:10px 14px; border-radius:12px; background:#81dfc20e; color:#b7f2d6 }
 #atlas .race-preview summary { cursor:pointer }
 #atlas .race-preview .atlas-row { margin-top:12px }
+
+#special button[hidden] { display:none }
+#special .sp-grid > div { min-width:0 }
+.sp-field { position:relative; margin:8px auto }
+.sp-model,.sp-pins { width:100%; display:block; stroke-linecap:round; stroke-linejoin:round }
+.sp-model text { text-anchor:middle; font:600 14px system-ui,sans-serif; fill:#f6ffea; stroke:#123637; stroke-width:4; paint-order:stroke }
+.sp-field .sp-pins { position:absolute; top:0; left:0; fill:#ffe59c; stroke:#e3fcdf; stroke-width:1.5 }
+.sp-pins path { stroke-dasharray:4 5 }
+.sp-pins [data-marker] { fill:transparent; stroke:none; cursor:pointer }
+#special [data-site] { position:absolute; transform:translate(-50%,-50%); background:#103332; box-shadow:0 4px 12px #081a1c73; padding:8px 10px; font-size:clamp(12px,1.3vw,14px); border-color:#fbe1a7; white-space:nowrap }
+#special .sp-visited { background:#9be6c9; color:#062b28; border-color:#bdfdeb }
+#special .sp-hint { background:#ffe098; color:#062b28; box-shadow:0 0 20px #ffc66096 }
+#spTask { padding:10px 14px; background:#06201f85; border-left:2px solid #ffcf80; border-radius:0 12px 12px 0 }
+#spTask strong { display:block; margin-top:3px; font-size:15px; line-height:1.65 }
+#spTask small { color:#91eed3 }
+.sp-key { text-align:center; font-size:12px; color:#c4eadb; margin:6px auto }
+.sp-gauge { margin:14px 0 5px; height:7px; background:#ffffff20; border-radius:8px; position:relative }
+.sp-gauge span { position:absolute; width:2px; height:13px; background:#ffce78; top:-3px }
+.sp-gauge i { display:block; height:100%; background:linear-gradient(90deg,#359c8a,#91ffd6); border-radius:8px; transition:width .4s }
+.sp-options { margin-top:14px }
+.sp-options>div { display:flex; gap:6px; margin-top:4px }
+#special [data-setting] { flex:1; padding:9px 4px }
+#special [data-setting][aria-pressed=true] { background:#bcf4da; color:#09241e; border-color:#bcf4da }
+#special .sp-options>span { color:#cbe8d9; font-size:13px }
+#special .sp-rail p { font-size:13px; margin-bottom:0 }
+.sp-stream { stroke-dasharray:1 19; filter:drop-shadow(0 0 3px #f7ffd660) }
+.sp-breath { transform-origin:180px 98px }
+@media (prefers-reduced-motion:no-preference) {
+  .sp-stream { animation:sp-flow 1.35s linear infinite }
+  .sp-breath { animation:sp-breathe var(--period) ease-in-out infinite }
+  @keyframes sp-flow { to { stroke-dashoffset:-60 } }
+  @keyframes sp-breathe { 0%,100% { transform:scale(1,var(--depth)) } 42% { transform:scale(1) } }
+}
+@media (max-width:680px) {
+  #special .sp-grid h3 { font-size:20px; margin:2px 0 6px }
+  #special .sp-actions button { font-size:13px; padding:8px 10px }
+  #special .sp-lab .sp-model { max-height:clamp(158px,25dvh,242px) }
+  .sp-field { max-width:330px }
+  .sp-options { margin-top:7px }
+  .sp-gauge { margin:7px 0 }
+  #special .sp-rail { padding:9px 12px }
+  #special .sp-levels button { min-width:44px; padding:6px 10px }
+  #spTask { padding:6px 9px }
+  #spTask strong { font-size:14px }
+  #special details { margin-top:8px }
+  #special .sp-caption { margin-top:8px }
+}
+
+.sp-joint { display:flex; align-items:center; gap:10px; font-size:13px; color:#c0e5d7 }
+.sp-joint input { flex:1; min-width:0; height:30px; accent-color:#96e8ce; cursor:grab }
+.sp-case { display:flex; align-items:center; justify-content:space-between; gap:5px; margin-bottom:8px }
+#special .sp-case h3 { font-size:clamp(18px,2vw,24px); margin:0 }
+#special [data-action=infer] { flex-shrink:0; font-size:12px; color:#9aebc5; padding:5px 9px }
+@media (max-width:680px) {
+  #special .sp-top small { display:none }
+  #special .sp-top > button { padding:6px 12px }
+  #special .sp-case { margin-bottom:5px }
+  #special:has(.sp-lab) { padding-top:10px; max-height:96dvh }
+  #special .sp-lab .sp-model { max-height:clamp(152px,21dvh,228px) }
+  #special .sp-lab .sp-rail { padding:6px 10px }
+  #special .sp-lab #spEffect { margin-top:4px; font-size:13px; line-height:1.55 }
+  #special .sp-lab #spTask strong { display:inline; margin-left:6px; font-weight:500 }
+  #special .sp-lab .sp-key { margin:2px auto }
+  #special .sp-lab .sp-hud { font-size:11px }
+  #special .sp-lab .sp-actions { gap:5px }
+  #special .sp-lab .sp-actions button { padding:8px }
+  #special .sp-options>div { margin-top:0 }
+  #special .sp-options>span { font-size:12px }
+  #special .sp-options { margin-top:4px }
+  #special .sp-model text { font-size:16px }
+}
