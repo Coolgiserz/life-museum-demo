@@ -18,12 +18,13 @@
     <section class="invite">
       <small>夜游体验票　 /　 NIGHT RUN</small>
       <h1>跑起来，<br>身体里的<span>接力赛</span></h1>
-      <p>起跑灯亮了。谁发出指令，谁接住氧气，<br>谁把它送到腿部肌肉？选一座展厅，开始接力。</p>
+      <p>值夜馆员小萤发来一张体验票。<br>点亮三个系统，解锁最后的 100 米。</p>
       <nav aria-label="切换展厅">
         <button><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M25 38c-3 7-14 4-14-3C2 33 2 23 7 20c-2-5 1-10 7-11 3-7 11-6 11 0 4-8 12-5 13 2 7 2 8 10 4 14 4 7-1 13-7 13-2 6-8 6-10 0V9M14 9q-1 6 5 8m-8 18q-2-9 7-9m20-15q0 5-5 6m9 8q-8-3-9 6M6 20q4-1 7 2"/></svg><strong>神经系统<em>反应灯 · 信号接力 · 抗干扰</em></strong><span></span></button>
         <button><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4v14M11 31l13-13 13 13M20 13C13 3 1 31 5 39c2 3 13-1 15-5Zm8 0c7-10 19 18 15 26-2 3-13-1-15-5ZM16 26l1 6m15-6-1 6"/></svg><strong>呼吸系统<em>结构寻宝 · 空气路线 · 肺泡交换</em></strong><span></span></button>
         <button><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 41C12 32 5 28 5 17a10 10 0 0 1 19-4 10 10 0 0 1 19 4c0 11-7 15-19 24ZM2 24h13l5-8 6 15 5-10 3 3h12"/></svg><strong>循环系统<em>去肺补氧 · 全身送氧 · 血管辨识</em></strong><span></span></button>
       </nav>
+      <div id="atlasDock"></div>
     </section>
     <section class="ticket" aria-label="互动展品">
       <div class="meta"><small id="stamp"></small><span id="energy"></span></div>
@@ -32,6 +33,7 @@
       <h2 id="question" tabindex="-1" aria-live="polite"></h2>
       <p role="status" id="note"></p>
       <div id="choices"></div>
+      <div id="atlasPrize" hidden></div>
     </section>
   </main>
   <footer><span id="storage">试玩进度仅保存在本机</span><button id="reset">清空试玩进度</button></footer>

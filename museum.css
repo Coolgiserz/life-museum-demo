@@ -120,3 +120,134 @@ footer { border-top: 1px solid var(--line); padding: 10px 0; font-size: 12px }
   #choices button { font-size: 13px }
 }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important } }
+
+/* Night tour: scope shared styling to the dock, dialog and illustrated model. */
+#atlasDock { margin-top: 16px; width: min(100%, 420px) }
+#atlasDock > button { width: 100%; display: flex; align-items: center; gap: 12px; padding: 6px 15px; min-height: 68px; border: 1px solid #8bddbc66; border-radius: 13px; text-align: left; color: #e9f7df; background: radial-gradient(ellipse at left,#27665a66,transparent 90%),#0b2825; font: 600 14px/1.55 system-ui, sans-serif; cursor: pointer }
+#atlasDock strong { font: inherit }
+#atlasDock small { display: block; color: #b0d1c2; letter-spacing: 0; font: 12px/1.6 system-ui,sans-serif }
+#atlasDock > button > span:last-child { color: var(--gold); margin-left:auto; white-space: nowrap }
+#atlasDock .atlas-body { height:56px; width:42px }
+#atlasDock.atlas-gold > button, #atlas.atlas-gold .atlas-id { border-color:#f8cc6b; background:linear-gradient(110deg,#6c5124,#2b3022 72%); color:#ffedbf }
+.atlas-prize button { margin-top: 10px; border: 1px solid #8bdfbc55; color:#a0ebcf; background:#19514655; border-radius:12px; font: 600 14px/1.6 system-ui,sans-serif; padding: 9px 15px; cursor:pointer }
+#atlasDock > button:hover,.atlas-prize button:hover { border-color:var(--gold) }
+#atlasMap { pointer-events:none }
+.atlas-layer { stroke:currentColor; fill:none; stroke-linecap:round; stroke-linejoin:round; stroke-width:1.6; opacity:.24; color:#90b7a8 }
+.atlas-layer.awake { opacity:1; filter:drop-shadow(0 0 3px currentColor) }
+.a-motion.awake { color:#f0ce92 }
+.a-immune.awake { color:#b5ed6a }
+.a-nervous.awake { color:#ffdc7d }
+.a-respiratory.awake { color:#69dfc4 }
+.a-circulatory.awake { color:#ff8477 }
+.a-urinary.awake { color:#abbeff }
+.a-endocrine.awake { color:#e3abff }
+.a-digestion.awake { color:#f7a56f }
+.a-reproductive.awake { color:#ffabc5 }
+.awake .atlas-lungs,.awake .atlas-heart,.awake .atlas-brain { transform-box:fill-box; transform-origin:50% 50%; animation: atlas-air 3s ease-in-out infinite }
+.awake .atlas-heart { animation: atlas-beat 1s ease-in-out infinite }
+.awake .atlas-vein { stroke-dasharray: 7 4; animation:atlas-flow 1s linear infinite }
+.awake .atlas-nerve { stroke-dasharray: 4 9; animation:atlas-flow .7s linear infinite }
+.atlas-pulse .a-nervous.awake, .atlas-pulse .atlas-id { animation:atlas-spark 2.5s ease-in-out infinite }
+@keyframes atlas-flow { to { stroke-dashoffset:-44 } }
+@keyframes atlas-beat { 20%,50% { transform:scale(1.25) } 35%,75% { transform:scale(1) } }
+@keyframes atlas-air { 50% { transform:scale(1.12) } }
+@keyframes atlas-spark { 50% { filter:drop-shadow(0 0 7px #ffc46dcc) } }
+body:has(#atlas[open]) { overflow:hidden }
+#atlas { position:fixed; inset:0; width:min(810px,94vw); max-height:90vh; max-height:90dvh; margin:auto; padding:0; color:#fff1d3; border:1px solid #e8bf7559; border-radius:23px; background:radial-gradient(ellipse at 22% 24%,#19463c,#09221e 72%); font:15px/1.65 system-ui,sans-serif; text-align:left; overscroll-behavior:contain }
+#atlas::backdrop { background:#011511d9; backdrop-filter:blur(8px) }
+.atlas-paper { padding:clamp(14px,3vw,30px) }
+.atlas-head, .atlas-tabs, .atlas-row { display:flex; align-items:center; gap:8px; flex-wrap:wrap }
+.atlas-head { justify-content:space-between; margin-bottom:14px; color:#ffd28c; letter-spacing:.1em }
+#atlas button, #atlas a { display:inline-block; border-radius:12px; font:600 14px/1.55 system-ui,sans-serif; cursor:pointer; background:#d3eacc07; color:#ffeccb; padding:10px 14px; border:1px solid #d7efdc40; text-decoration:none; text-align:center }
+#atlas button:hover:not(:disabled), #atlas a:hover { border-color:#f8d28b }
+#atlas button:focus-visible,#atlas a:focus-visible,#atlasDock button:focus-visible { outline:2px solid #9defd1; outline-offset:2px }
+#atlas .atlas-primary, #atlas a { background:linear-gradient(110deg,#fee0a2,#dcb565); color:#11352a }
+.atlas-tabs { padding-bottom:16px; border-bottom:1px dashed #d7efdc3b }
+#atlas .atlas-tabs button { flex:1; white-space:nowrap; padding:9px 4px }
+#atlasSheet { outline:none; padding-top:20px }
+#atlas h3 { font:600 clamp(20px,3vw,26px)/1.45 var(--serif); color:#ffefc9; margin:12px 0 }
+#atlas p { color:#c3dbce; margin:10px 0 16px; line-height:1.8; font-size:14px }
+#atlas .atlas-guide { border-left:2px solid #e7c080; padding-left:12px; color:#e7d2a7 }
+.atlas-grid,.atlas-report { display:grid; grid-template-columns: 38% 1fr; gap:24px; margin-bottom:18px }
+.atlas-model { position:relative; display:flex; flex-direction:column; align-items:center; justify-content:center; background:radial-gradient(ellipse at center,#1b6150ad,#061b1a55); border-radius:90px 90px 16px 16px; text-align:center; padding:14px; gap:6px }
+.atlas-model span { color:#abcfc0; font-size:12px }
+.atlas-model .atlas-body { width:100%; height:260px }
+.atlas-paused *, .atlas-paused { animation-play-state:paused !important }
+.atlas-id { border:1px solid #88d9bb66; padding:9px 14px; border-radius:10px; color:#a3f3d1; font:600 16px/1.6 var(--serif); text-align:center }
+.atlas-path { display:grid; grid-template-columns:1fr 1fr; font-size:13px; color:#99b5ab; gap:6px }
+.atlas-path div { padding:4px 6px; border-radius:6px; border:1px solid #dfebcf17 }
+.atlas-path .earned { color:#ffdb96; background:#d9b56f15; border-color:#e3c57c47 }
+.atlas-row { justify-content:center; margin:14px 0 }
+.atlas-deck { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px }
+#atlas .atlas-card { padding:14px; min-height:195px; background:linear-gradient(145deg,#266356,#0b2b26); border-color:#dfcd9166; font-size:14px }
+#atlas .atlas-card.rare { background:radial-gradient(ellipse at top,#675433,#192c27) }
+#atlas .atlas-card:disabled { opacity:.69; cursor:default; background:#132c25 }
+#atlas .atlas-card small { display:block; font:12px/1.5 var(--serif); letter-spacing:.05em; color:#edce90 }
+#atlas .atlas-card span { font-weight:400; margin-top:8px; color:#c5ded2 }
+#atlas .atlas-card span:not([hidden]) { display:block }
+.atlas-card svg { display:block; margin:5px auto; height:95px; width:100% }
+.atlas-card[aria-expanded=true] svg { display:none }
+.atlas-card strong { display:block; margin-top:10px }
+.atlas-sample { width:100%; max-height:260px }
+.atlas-daily, .atlas-race { border-radius:16px; padding:20px; text-align:center; color:#efc383; background:radial-gradient(ellipse,#2d6253,#031c1880) }
+.atlas-race { margin:14px 0 }
+#atlas progress { width:100%; height:14px; accent-color:#94dfb8; margin-top:12px }
+#raceChoices button { min-width:120px }
+.atlas-runner { width:100%; height:134px }
+.atlas-model .atlas-runner { height:76px }
+.atlas-runner .far { stroke:#519284 }
+.atlas-bounce { animation:atlas-jog .38s ease-in-out infinite }
+.atlas-stride,.atlas-arm,.atlas-calf { animation:atlas-stride .76s ease-in-out infinite }
+.atlas-arm { transform-origin:7px -32px }
+.atlas-calf { transform-origin:5px 30px; animation-name:atlas-bend }
+.far, .far .atlas-calf { animation-delay:-.38s }
+.atlas-track { animation:atlas-flow .5s linear infinite reverse }
+@keyframes atlas-jog { 50% { transform:translateY(-4px) } }
+@keyframes atlas-stride { 0%,100% { transform:rotate(-38deg) } 50% { transform:rotate(43deg) } }
+@keyframes atlas-bend { 0%,100% { transform:rotate(52deg) } 40% { transform:rotate(32deg) } 70% { transform:rotate(0) } }
+.atlas-report canvas { width:100%; height:auto; border-radius:15px }
+#atlas .atlas-report p { margin:6px 0 }
+#atlas textarea { width:100%; display:block; margin:8px 0; padding:12px; background:#061d19; color:#f2e3bc; border:1px solid #a0d0b8; border-radius:8px; font-size:16px }
+@media(max-width:820px) {
+  #atlasDock { margin:10px 0 0; width:100% }
+  #atlasDock > button { min-height:48px; padding:4px 9px; font-size:12px; gap:6px }
+  #atlasDock small { font-size:11px }
+  #atlasDock .atlas-body { height:40px; width:32px }
+}
+@media(max-width:620px) {
+  #atlas { width:96vw; max-height:95dvh }
+  #atlas .atlas-tabs { gap:4px; display:grid; grid-template-columns: repeat(5,minmax(0,1fr)) }
+  #atlas .atlas-tabs button { white-space:normal; padding:9px 0; font-size:clamp(11px,3vw,14px) }
+  .atlas-grid,.atlas-report { grid-template-columns:100%; gap:12px }
+  .atlas-deck { grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px }
+  #atlas .atlas-card { padding:9px; font-size:13px }
+  .atlas-model { border-radius:20px; padding:8px }
+  .atlas-model .atlas-body { height:180px }
+  .atlas-model .atlas-runner { position:absolute; width:25%; top:30%; right:5% }
+  .atlas-path { font-size:12px }
+  #atlas .atlas-row button { font-size:13px; padding:10px 8px }
+  .atlas-report canvas { max-width:210px; margin:auto }
+}
+@media(prefers-reduced-motion:reduce) {
+  .atlas-layer *, .atlas-pulse *, .atlas-runner *, .atlas-paused * { animation:none !important }
+}
+@media print { #atlasDock,.atlas-prize { display:none } }
+.hero-copy #atlasDock { margin:0 0 22px }
+.hero-copy .hero-actions { margin-bottom:20px }
+.atlas-layer.faded { opacity:.045 }
+#atlas .issued { border-style:double; border-width:3px; letter-spacing:.08em }
+#atlas .issued::before { content:'夜游身份牌'; display:block; font:11px/1.6 system-ui,sans-serif; letter-spacing:.28em }
+#atlas .atlas-model button { padding:7px 16px }
+#atlas .atlas-model span:empty { display:none }
+.atlas-guide { display:flex; gap:10px; align-items:center }
+.atlas-guide-icon { width:36px; flex-shrink:0; filter:drop-shadow(0 0 8px #ffcf7255) }
+#raceLane { padding:8px 10px; background:linear-gradient(transparent 68%,#25524780 68%),repeating-linear-gradient(90deg,#8bd1ae23 0 1px,transparent 1px 25%),#092824 }
+#raceLane div { display:flex; justify-content:space-between; font:12px/1.5 Georgia,serif }
+#raceLane .atlas-runner { width:25%; height:100px; display:block; transition:transform .5s ease-out }
+#raceLane[data-lap="1"] .atlas-runner { transform:translateX(100%) }
+#raceLane[data-lap="2"] .atlas-runner { transform:translateX(200%) }
+#raceLane[data-lap="3"] .atlas-runner { transform:translateX(300%) }
+#raceLane.loaded .atlas-runner { filter:drop-shadow(0 0 6px #facc70) }
+#raceLane.loaded .atlas-stride,#raceLane.loaded .atlas-arm { animation-duration:.52s }
+@media(max-width:620px) { #raceLane .atlas-runner { height:70px } }
+@media(prefers-reduced-motion:reduce) { #raceLane .atlas-runner { transition:none } }
