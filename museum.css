@@ -216,6 +216,40 @@ nav strong i { font-style:normal }
   #choices button { overflow-wrap:anywhere }
 }
 
+/* Night-tour guestbook */
+.visitor-links,.visitor-row { display:flex; align-items:center; gap:8px }
+.visitor-links { margin-left:auto }
+.visitor-links button, [data-visitor] { color:var(--mint); font:600 13px/1.4 system-ui,sans-serif; padding:8px 12px }
+.visitor-links button+button, #visitor small { color:var(--gold) }
+#visitor { width:min(470px,96vw); max-height:94dvh; margin:auto; padding:clamp(14px,4vw,26px); color:#fff5dc; background:linear-gradient(155deg,#18483c,#081f1c 60%); border:1px solid #efc88080; border-radius:21px; overscroll-behavior:contain }
+#visitor::backdrop { background:#011210da }
+#visitor h2 { font-size:23px; margin:0 }
+#visitor h3 { margin:12px 0 0; font: bold 18px/1.5 var(--serif) }
+#visitor .visitor-row { justify-content:space-between; margin:0 0 12px }
+#visitor .visitor-row[role] button { flex:1; padding:9px 0; font-size:13px }
+#visitor button[aria-pressed=true],#visitor .visitor-main { background:var(--mint); color:#0a3026; border-color:transparent }
+#visitor :is(button,textarea,select) { font-size:14px; border-radius:10px }
+#visitor :is(select,textarea) { display:block; margin:4px 0 0; padding:10px; background:#041c19; color:#fff5dc; border:1px solid #8cbbae70; width:100%; font-size:16px; font-family:inherit; line-height:1.5 }
+#visitor textarea { resize:vertical }
+#visitor [hidden] { display:none }
+#visitor label { display:block; flex:1; font-size:14px; color:var(--mint); margin-top:10px }
+#visitor p,#visitorTotals { font-size:13px; line-height:1.65; color:#c9ddd6; margin:10px 0 }
+#visitor :is(#visitorPlace,#visitorWarning,#visitorStatus) { color:var(--gold) }
+#visitorStatus:empty { display:none }
+#visitorTotals strong { display:block; color:var(--mint) }
+#visitor :is(#visitorReview,#visitorCopy,#visitorWatch,#visitorConsent) { width:100%; margin-top:6px }
+#special .sp-top [data-visitor] { margin-left:auto }
+@media(max-width:660px) {
+ header { flex-wrap:wrap; gap:7px }
+ .visitor-links { order:3; width:100%; justify-content:flex-end }
+ .visitor-links button { padding:5px 10px; font-size:12px }
+ #special .sp-top [data-visitor],.atlas-head [data-visitor] { font-size:12px; padding:6px 8px }
+}
+
+
+#visitor a { display:block; color:var(--mint); text-underline-offset:4px; margin:12px 0; font-size:14px }
+#visitorDiscard { padding:4px 8px; color:var(--muted); font-size:12px; background:transparent }
+
 /* Night tour: scope shared styling to the dock, dialog and illustrated model. */
 #atlasDock { margin-top: 16px; width: min(100%, 420px) }
 #atlasDock > button { width: 100%; display: flex; align-items: center; gap: 12px; padding: 6px 15px; min-height: 68px; border: 1px solid #8bddbc66; border-radius: 13px; text-align: left; color: #e9f7df; background: radial-gradient(ellipse at left,#27665a66,transparent 90%),#0b2825; font: 600 14px/1.55 system-ui, sans-serif; cursor: pointer }

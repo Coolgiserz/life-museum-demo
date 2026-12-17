@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-channel="web">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -12,6 +12,7 @@
 <body>
   <header>
     <b><i>生</i>生命奥秘博物馆</b>
+    <div class="visitor-links"><button data-visitor="feedback">试玩反馈</button><button data-visitor="news">关注完整版</button></div>
     <div class="stats"><span id="score"></span><span id="stars"></span></div>
   </header>
   <main>
@@ -36,5 +37,49 @@
     </section>
   </main>
   <footer><span id="storage">试玩进度仅保存在本机</span><button id="reset">清空试玩进度</button></footer>
+  <dialog id="visitor" aria-labelledby="visitorTitle">
+    <div class="visitor-row"><h2 id="visitorTitle">夜游留言簿</h2><button id="visitorClose">关闭 ×</button></div>
+    <div class="visitor-row" role="group" aria-label="留言簿栏目">
+      <button data-visitor="feedback">试玩反馈</button><button data-visitor="news">完整版</button><button data-visitor="privacy">统计与隐私</button>
+    </div>
+    <section data-sheet="feedback">
+      <p id="visitorPlace"></p>
+      <div class="visitor-row">
+        <label>留言类型<select id="visitorKind"><option>提建议</option><option>评价玩法</option><option>报告问题</option></select></label>
+        <label>玩法评分<select id="visitorRating"><option value="">暂不评分</option><option>5 星</option><option>4 星</option><option>3 星</option><option>2 星</option><option>1 星</option></select></label>
+      </div>
+      <label>给开发者的留言<textarea id="visitorNote" rows="3" maxlength="400" placeholder="你想保留或改变哪段体验？"></textarea></label>
+      <p>请勿填写姓名、联系方式或健康信息。草稿只在当前页面保留，不附带统计或存档。</p>
+      <button id="visitorDiscard">清空草稿</button>
+      <button id="visitorCopy" class="visitor-main">复制反馈</button>
+      <button id="visitorReview" hidden>打开 TapTap 评价</button>
+      <p id="visitorRoute"></p><a target="_blank" rel="noopener noreferrer" href="https://github.com/Coolgiserz/life-museum-demo/issues/new">打开 GitHub 公开反馈 ↗</a>
+    </section>
+    <section data-sheet="news" hidden>
+      <small>完整版开发手记　·　第一期</small>
+      <h3>从心肺出发，探索九大系统</h3>
+      <p id="visitorEdition"></p>
+      <p>完整版还有分级挑战、九馆联动终章和探索证书。保存「夜游手册 → 探索报告」里的试玩码，可以把成绩带入完整版。</p>
+      <h3 id="visitorFollow"></h3><p id="visitorChannel"></p><a target="_blank" rel="noopener noreferrer" href="https://github.com/Coolgiserz/life-museum-demo">前往试玩仓库关注更新 ↗</a>
+      <button id="visitorWatch" class="visitor-main"></button>
+      <p>仅在本机打开含新手记的新版时标记更新，不会代你关注账号或发送推送。</p>
+    </section>
+    <section data-sheet="privacy" hidden>
+      <h3>自愿参与 · 仅限本机</h3>
+      <p>默认关闭。开启后按关累计开始、通关、失败、未完成离开和主动重玩次数，可选填偏好。用于了解关卡难度和兴趣。关闭即清除，未关闭则保留至清除本机数据。</p>
+      <p>本作不读取账号、设备标识或位置，不自动上传。试玩进度和更新提醒独立保存在本机。平台自身的数据处理以其隐私说明为准。</p>
+      <button id="visitorConsent" class="visitor-main"></button>
+      <div id="visitorData" hidden>
+        <label>最喜欢哪个系统？<select id="visitorFavorite"><option value="">暂不选择</option></select></label>
+        <label>想体验完整版吗？<select id="visitorIntent"><option value="">暂不回答</option><option value="yes">愿意</option><option value="maybe">再看看</option><option value="no">暂时不想</option></select></label>
+        <div id="visitorTotals"></div>
+        <p>仅复制上述数字和选择，不含留言。复制后由你决定是否分享，公开发帖会显示平台身份。</p>
+        <button id="visitorExport">复制统计摘要</button>
+      </div>
+    </section>
+    <textarea id="visitorFallback" aria-label="待复制内容" readonly hidden></textarea>
+    <p role="status" id="visitorStatus"></p>
+    <p id="visitorWarning" hidden>本机储存不可用，变更可能只在本页生效。</p>
+  </dialog>
 </body>
 </html>
